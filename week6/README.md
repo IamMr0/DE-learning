@@ -1,6 +1,6 @@
 # Week 6 Batch ETL
 
-[Learning plan](../docs/learning-plan.md) · [Week 5](../week5/README.md) · [Week 7](../docs/07-12-storage-and-modeling.md#week-7-dimensional-modeling-and-warehousing)
+[Worked lesson](../docs/course/01-foundations.md#week-6-repeatable-batch-etl) · [Learning plan](../docs/learning-plan.md) · [Week 5](../week5/README.md) · [Week 7](../docs/07-12-storage-and-modeling.md#week-7-dimensional-modeling-and-warehousing)
 
 **Learn.** Separate extract, transform, and load boundaries. Compare ETL and ELT. Practice schema validation, type conversion, standardization, deduplication, transactional staging, upserts, date parameters, and backfills. Define idempotency as producing the same target state when replaying the same input. Learn Docker image, container, volume, port, health check, environment variable, and Compose service basics.
 

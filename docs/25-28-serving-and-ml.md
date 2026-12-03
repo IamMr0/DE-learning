@@ -1,6 +1,6 @@
 # Weeks 25 to 28 Serving and Machine Learning
 
-[Learning plan](learning-plan.md) · [Weeks 19 to 24](19-24-reliability-and-governance.md) · [Capstone](capstone.md)
+[Worked lessons and code](course/25-serving.md) · [Learning plan](learning-plan.md) · [Weeks 19 to 24](19-24-reliability-and-governance.md) · [Capstone](capstone.md)
 
 Serve the shop's metrics to analysts, send selected records back to an operational system, and prepare versioned datasets for a small model.
 

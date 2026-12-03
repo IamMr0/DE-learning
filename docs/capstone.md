@@ -1,6 +1,6 @@
 # Weeks 29 to 32 Retail Data Platform Capstone
 
-[Learning plan](learning-plan.md) · [Weeks 25 to 28](25-28-serving-and-ml.md) · [Roadmap coverage](roadmap-coverage.md)
+[Runnable capstone walkthrough](course/29-capstone.md) · [Learning plan](learning-plan.md) · [Weeks 25 to 28](25-28-serving-and-ml.md) · [Roadmap coverage](roadmap-coverage.md)
 
 Build a local platform that answers two questions. How much did the shop sell each day, and how many product views arrived in each streaming window? Use the synthetic retail sources and metric definitions from the [learning plan](learning-plan.md). The batch path publishes the sales metrics. The streaming path publishes product views and can be reconciled to the same accepted input in a batch query.
 

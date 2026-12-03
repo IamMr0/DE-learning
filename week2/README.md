@@ -1,6 +1,6 @@
 # Week 2 Python and Data Structures
 
-[Learning plan](../docs/learning-plan.md) · [Week 1](../week1/README.md) · [Week 3](../week3/README.md)
+[Worked lesson](../docs/course/01-foundations.md#week-2-python-collections-and-tabular-data) · [Learning plan](../docs/learning-plan.md) · [Week 1](../week1/README.md) · [Week 3](../week3/README.md)
 
 **Learn.** Practice types, functions, modules, collections, exceptions, context managers, iterators, generators, type hints, logging, virtual environments, and dependency management. Read and write CSV and JSON Lines. Parse UTC timestamps and use `Decimal` for money. Profile tabular data with pandas by inspecting types and nulls, filtering, grouping, and joining. Compare lists, tuples, dictionaries, sets, stacks, queues, and trees at the level needed to choose a structure. Explain search, sorting, hashing, time and space complexity, and the memory cost of holding each distinct key. Compare Python, Java, Scala, and Go by ecosystem, interoperability, and runtime characteristics.
 

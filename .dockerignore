@@ -1,0 +1,15 @@
+**
+!project/
+!project/**
+project/**/__pycache__/
+project/**/target/
+project/**/logs/
+project/**/.terraform/
+project/**/mlruns/
+project/**/.lab/
+project/**/.venv*/
+project/**/.env
+project/**/*.db
+project/**/*.tfstate*
+project/**/*.tfplan
+project/**/.user.yml

@@ -1,6 +1,6 @@
 # Week 1 Data Engineering and the Development Environment
 
-[Learning plan](../docs/learning-plan.md) · [Week 2](../week2/README.md)
+[Worked lesson](../docs/course/01-foundations.md#week-1-the-role-and-development-tools) · [Learning plan](../docs/learning-plan.md) · [Week 2](../week2/README.md)
 
 **Learn.** Explain how a data engineer, data analyst, and data scientist contribute to a product. Trace generation, storage, ingestion, transformation, and serving. Choose a tool based on throughput, freshness, cost, failure recovery, and the team's operating capacity. Learn Git clone, branch, diff, stage, commit, merge, and conflict resolution. Practice Linux paths, files, permissions, environment variables, pipes, redirects, processes, logs, and exit codes. Learn how hostnames, DNS, IP addresses, ports, TCP, HTTP, and TLS fit together.
 

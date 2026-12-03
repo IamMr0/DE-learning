@@ -1,0 +1,36 @@
+name: Learning labs
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m compileall -q project
+      - run: python -m unittest discover -s project/tests -v
+      - run: python -m project --work .lab/ci demo
+
+  postgres:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: docker compose up -d --wait postgres
+      - run: docker compose exec -T postgres psql -U retail -d retail -v ON_ERROR_STOP=1 -f /lessons/init.sql
+      - run: docker compose exec -T postgres psql -U retail -d retail -v ON_ERROR_STOP=1 -f /lessons/check_postgres.sql
+      - run: docker compose exec -T postgres psql -U retail -d retail -v ON_ERROR_STOP=1 -f /lessons/access.sql
+      - run: python -m pip install "dbt-postgres>=1.9,<2" "dbt-core>=1.10,<2"
+      - run: dbt build --project-dir project/transform --profiles-dir project/transform
+      - run: dbt build --project-dir project/transform --profiles-dir project/transform --vars '{"reprocess_from":"2025-01-02"}'
+      - if: always()
+        run: docker compose down

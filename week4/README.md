@@ -1,6 +1,6 @@
 # Week 4 Relational Databases and Reliability
 
-[Learning plan](../docs/learning-plan.md) · [Week 3](../week3/README.md) · [Week 5](../week5/README.md)
+[Worked lesson](../docs/course/01-foundations.md#week-4-transactions-indexes-and-database-design) · [Learning plan](../docs/learning-plan.md) · [Week 3](../week3/README.md) · [Week 5](../week5/README.md)
 
 **Learn.** Design a relational schema with primary and foreign keys, uniqueness, and normalization through third normal form. Learn ACID transactions, isolation levels, locks, deadlocks, MVCC, indexes, query planning, and backup and restore. Compare OLTP and OLAP, row and column storage, vertical and horizontal scaling, replication and sharding, and availability and consistency during network partitions under CAP. Compare PostgreSQL, MySQL, MariaDB, Amazon Aurora, Oracle Database, and Microsoft SQL Server for operational workloads.
 

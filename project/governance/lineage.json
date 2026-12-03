@@ -1,0 +1,11 @@
+{
+  "metric": "gross_sales_cents",
+  "grain": "one UTC date",
+  "owner": "retail analytics",
+  "nodes": ["fixture order lines", "raw manifest", "validated order_lines", "daily_sales", "dashboard"],
+  "fields": {
+    "date": ["ordered_at"],
+    "gross_sales_cents": ["quantity", "unit_price", "status"],
+    "completed_orders": ["order_id", "status"]
+  }
+}

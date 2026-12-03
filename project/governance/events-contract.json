@@ -1,0 +1,17 @@
+{
+  "dataset": "click_events",
+  "version": 1,
+  "owner": "retail analytics",
+  "grain": "one message per event, replay may repeat an event ID",
+  "primary_key": ["event_id"],
+  "time": {"event": "event_time", "arrival": "ingested_at", "timezone": "UTC"},
+  "freshness_objective_seconds": 600,
+  "fields": {
+    "event_id": {"type": "string", "classification": "internal"},
+    "event_time": {"type": "string", "classification": "internal"},
+    "ingested_at": {"type": "string", "classification": "internal"},
+    "event_type": {"type": "string", "classification": "internal"},
+    "product_id": {"type": "string", "classification": "internal"},
+    "customer_id": {"type": "string", "classification": "restricted"}
+  }
+}

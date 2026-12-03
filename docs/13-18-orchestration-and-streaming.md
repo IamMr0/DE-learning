@@ -1,6 +1,6 @@
 # Weeks 13 to 18 Orchestration and Streaming
 
-[Learning plan](learning-plan.md) · [Weeks 7 to 12](07-12-storage-and-modeling.md) · [Weeks 19 to 24](19-24-reliability-and-governance.md)
+[Worked lessons and code](course/13-processing.md) · [Learning plan](learning-plan.md) · [Weeks 7 to 12](07-12-storage-and-modeling.md) · [Weeks 19 to 24](19-24-reliability-and-governance.md)
 
 Schedule the existing batch pipeline, run one distributed transform, and process Kafka click events with an explicit policy for duplicates, replay, and late data. Use local execution profiles to run the heavier components one at a time if needed.
 

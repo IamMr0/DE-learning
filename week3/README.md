@@ -1,6 +1,6 @@
 # Week 3 SQL for Data Engineering
 
-[Learning plan](../docs/learning-plan.md) · [Week 2](../week2/README.md) · [Week 4](../week4/README.md)
+[Worked lesson](../docs/course/01-foundations.md#week-3-sql-query-construction) · [Learning plan](../docs/learning-plan.md) · [Week 2](../week2/README.md) · [Week 4](../week4/README.md)
 
 **Learn.** Practice DDL, DML, keys, constraints, filtering, sorting, NULL and three-valued logic, aggregation, joins, set operations, subqueries, CTEs, and window functions. Work with dates, time zones, fixed-precision numeric types, views, and query parameters. Identify table grain before every join and predict fan-out.
 

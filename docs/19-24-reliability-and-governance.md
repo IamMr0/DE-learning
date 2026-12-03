@@ -1,6 +1,6 @@
 # Weeks 19 to 24 Reliability and Governance
 
-[Learning plan](learning-plan.md) · [Weeks 13 to 18](13-18-orchestration-and-streaming.md) · [Weeks 25 to 28](25-28-serving-and-ml.md)
+[Worked lessons and code](course/19-operations.md) · [Learning plan](learning-plan.md) · [Weeks 13 to 18](13-18-orchestration-and-streaming.md) · [Weeks 25 to 28](25-28-serving-and-ml.md)
 
 Use the existing batch and streaming jobs to test deployments, detect incidents, control access, and trace data from source to consumer.
 

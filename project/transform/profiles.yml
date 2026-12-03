@@ -1,0 +1,12 @@
+retail_learning:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: 127.0.0.1
+      port: 5433
+      user: retail
+      password: "{{ env_var('DE_LAB_POSTGRES_PASSWORD', 'local-learning-only') }}"
+      dbname: retail
+      schema: retail_dbt
+      threads: 2

@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.lab/
+.env
+.pytest_cache/
+.user.yml
+target/
+dbt_packages/
+logs/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+mlruns/
+spark-warehouse/

@@ -2,6 +2,8 @@
 
 Follow one dataset from source systems through ingestion, storage, transformation, and serving. By the end, you will be able to build and debug a batch pipeline, explain and demonstrate the failure modes of a streaming pipeline, and show how consumers can trust the data they receive.
 
+The [runnable course](../project/README.md) contains the worked explanations and example code for this schedule. Use this plan to set the pace and record your own evidence.
+
 ## Schedule and depth
 
 Allow 32 study weeks at 8–10 hours per week, about 256–320 hours. A typical week uses two hours for reading and notes, four to six for lab work, and two for verification and a short write-up. Continue a week until its checks pass. At four to five hours per week, split each unit across two calendar weeks.
@@ -24,8 +26,8 @@ Use UTC timestamps and one currency for the baseline. Define `gross_sales` as th
 
 ## Working in this repo
 
-- In `week1/` through `week6/`, add each lab's code, small fixtures, tests, and reproduction notes alongside the existing lesson README. Start by recording the versions you actually use.
-- From week 7 onward, keep deliverables under the module paths named in the lessons. Use `project/` for reusable work and `project/notes/week-NN.md` for week-specific evidence. Create folders when the lab needs them. Fold earlier lab code into the project only where the capstone reuses it.
+- Start from the worked examples in `project/`. In `week1/` through `week6/`, save your changes, small fixtures, tests, and reproduction notes alongside the lesson README. Record the versions you actually use.
+- From week 7 onward, use `project/notes/week-NN.md` for week-specific evidence. Build changes in the relevant project module or a separate lab branch. Use a new `--work` directory to experiment with generated data.
 - In each weekly note, record the command you ran, input fixture, expected and observed results, and one trade-off or failure you investigated. The evidence can be a test report, reconciliation query, query plan, or recorded recovery run.
 - Use a clean checkout before each milestone to check that setup, sample inputs, and reproduction instructions agree.
 

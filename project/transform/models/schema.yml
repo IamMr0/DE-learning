@@ -1,0 +1,29 @@
+version: 2
+models:
+  - name: stg_orders
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["completed", "cancelled"]
+  - name: stg_order_items
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+  - name: fct_order_lines
+    columns:
+      - name: line_id
+        data_tests: [unique, not_null]
+  - name: daily_sales
+    description: One row per UTC day with completed orders. Money is stored in USD cents.
+    columns:
+      - name: order_date
+        data_tests: [unique, not_null]

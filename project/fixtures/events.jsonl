@@ -1,0 +1,8 @@
+{"event_id":"e1","event_time":"2025-01-01T10:01:00Z","ingested_at":"2025-01-01T10:01:01Z","event_type":"view","product_id":"P1","customer_id":"C1"}
+{"event_id":"e2","event_time":"2025-01-01T10:07:00Z","ingested_at":"2025-01-01T10:07:01Z","event_type":"view","product_id":"P2","customer_id":"C2"}
+{"event_id":"e3","event_time":"2025-01-01T10:04:00Z","ingested_at":"2025-01-01T10:07:02Z","event_type":"view","product_id":"P1","customer_id":"C2"}
+{"event_id":"e1","event_time":"2025-01-01T10:01:00Z","ingested_at":"2025-01-01T10:07:03Z","event_type":"view","product_id":"P1","customer_id":"C1"}
+{"event_id":"e4","event_time":"2025-01-01T10:00:00Z","ingested_at":"2025-01-01T10:07:04Z","event_type":"view","product_id":"P2","customer_id":"C1"}
+malformed-json
+{"event_id":"e5","event_time":"2025-01-01T10:16:00Z","ingested_at":"2025-01-01T10:16:01Z","event_type":"view","product_id":"P1","customer_id":"C1"}
+{"event_id":"e6","event_time":"2025-01-01T10:26:00Z","ingested_at":"2025-01-01T10:26:01Z","event_type":"view","product_id":"P2","customer_id":"C2"}

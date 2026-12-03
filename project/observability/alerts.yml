@@ -1,0 +1,13 @@
+groups:
+  - name: retail
+    rules:
+      - alert: RetailBatchStale
+        expr: retail_batch_age_seconds{job="retail"} > 600
+        for: 1m
+        annotations:
+          summary: "The monitored retail partition has no recent successful publication."
+      - alert: RetailExporterUnavailable
+        expr: up{job="retail"} == 0
+        for: 1m
+        annotations:
+          summary: "Prometheus cannot reach the retail metrics endpoint."

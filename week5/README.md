@@ -1,6 +1,6 @@
 # Week 5 Data Sources and Extraction
 
-[Learning plan](../docs/learning-plan.md) · [Week 4](../week4/README.md) · [Week 6](../week6/README.md)
+[Worked lesson](../docs/course/01-foundations.md#week-5-source-contracts-http-and-snapshots) · [Learning plan](../docs/learning-plan.md) · [Week 4](../week4/README.md) · [Week 6](../week6/README.md)
 
 **Learn.** Compare operational databases, APIs, application logs, mobile apps, and IoT sensors by collection method, schema, frequency, time semantics, and reliability. Define expected volume, freshness, ownership, retention, and handling for sensitive fields. Learn full and incremental extracts, API pagination, rate limits, timeouts, retries with backoff, checkpoints, event versus ingestion time, CSV, JSON Lines, and basic schema evolution. Compare batch, streaming, hybrid, and real-time requirements.
 
