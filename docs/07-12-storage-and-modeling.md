@@ -1,6 +1,6 @@
 # Weeks 7 to 12 Storage and Modeling
 
-[Worked lessons and code](course/07-storage.md) · [Learning plan](learning-plan.md) · [Week 6](../week6/README.md) · [Weeks 13 to 18](13-18-orchestration-and-streaming.md)
+[Worked lessons and code](course/07-storage.md) · [Learning plan](learning-plan.md) · [Week 6](01-06-foundations.md#week-6-batch-etl) · [Weeks 13 to 18](13-18-orchestration-and-streaming.md)
 
 Reuse the week 6 batch inputs. By week 12, you should have a dimensional model with reproducible metrics, a small Parquet lake, and a design that maps the same workload to three cloud providers.
 

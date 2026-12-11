@@ -2,12 +2,22 @@
 
 Build a retail data platform while working through the [data engineering learning plan](docs/learning-plan.md). The plan starts with Python, SQL, and a small batch pipeline, then adds warehouses, distributed processing, streaming, cloud infrastructure, data governance, and serving.
 
-Start with the [runnable course](project/README.md) or go straight to the [Week 1 worked lesson](docs/course/01-foundations.md#week-1-the-role-and-development-tools). The 32-week schedule assumes 8–10 hours per week. Each week combines concepts, code, an exercise, and results you can check.
+Start with [Week 1](docs/projects/week-01.md). Allow 8–10 hours per week. Each week pairs a worked data product with a different product you design, implement, and operate. The [project index](docs/projects/README.md#choose-a-project-pair) lists all 32 pairs.
 
-```text
-python -m project --work .lab/retail demo
-python -m unittest discover -s project/tests -v
+## Run Week 1
+
+From the repository root, use Python 3.12 or later and Node.js 24. The first command publishes the result of a real loopback HTTP transfer. The remaining commands start the shared Next.js app.
+
+```sh
+python -m project.weeks --week 1
+cd studio
+npm ci
+npm run dev
 ```
+
+Open `http://127.0.0.1:3000/weeks/1`. You should see **3 CSV rows**, **200** for the source request, **404** for the missing file, and **Connection refused** after shutdown. Then build the library drop-box project in the same [Week 1 brief](docs/projects/week-01.md#independent-project--library-drop-box-handoff) and check the branch totals against its fixture.
+
+Use the [weekly worker guide](docs/weekly-workers.md) for coaching, the [retail course](project/README.md) for the integrated pipeline, and the [Studio runbook](studio/README.md) for a production build.
 
 | Weeks | Focus |
 | --- | --- |

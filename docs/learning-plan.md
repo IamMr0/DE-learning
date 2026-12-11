@@ -4,13 +4,15 @@ Follow one dataset from source systems through ingestion, storage, transformatio
 
 The [runnable course](../project/README.md) contains the worked explanations and example code for this schedule. Use this plan to set the pace and record your own evidence.
 
+The [weekly worker guide](weekly-workers.md) gives each week an Orca dispatch scope, prerequisites, a learner deliverable, and acceptance checks.
+
 ## Schedule and depth
 
 Allow 32 study weeks at 8–10 hours per week, about 256–320 hours. A typical week uses two hours for reading and notes, four to six for lab work, and two for verification and a short write-up. Continue a week until its checks pass. At four to five hours per week, split each unit across two calendar weeks.
 
-Build the lab for each week. For comparison topics, record what each tool does, when you would choose it, and one trade-off that could change your decision. Cloud services can be studied through architecture and cost estimates. Use local containers or files for the required labs and treat live cloud deployments as extensions. The [coverage index](roadmap-coverage.md) maps the source roadmap's branches and named tools to lessons.
+Use the [weekly project pairs](projects/README.md) for the lab and independent build. Budget extra sessions for a first deployment or an unfamiliar service. Reuse the application shell and apply the week's data engineering skill to a different user's problem. For comparison topics, record what each tool does, when you would choose it, and one trade-off that could change your decision. Cloud services can be studied through architecture and cost estimates. Use local containers or files for the required labs and treat live cloud deployments as extensions. The [coverage index](roadmap-coverage.md) maps the source roadmap's branches and named tools to lessons.
 
-## One project across the curriculum
+## The shared retail platform
 
 Use a fictional online shop. Generate small, repeatable fixtures with a fixed seed and synthetic customer identifiers. Use known expected results for correctness checks, and generate larger datasets for performance labs. Keep only small fixtures and source files in Git. Use a sample configuration file for setup and exclude local secrets and generated data from version control.
 
@@ -26,7 +28,7 @@ Use UTC timestamps and one currency for the baseline. Define `gross_sales` as th
 
 ## Working in this repo
 
-- Start from the worked examples in `project/`. In `week1/` through `week6/`, save your changes, small fixtures, tests, and reproduction notes alongside the lesson README. Record the versions you actually use.
+- Start from the worked examples in `project/`. Save your first six weeks of changes, small fixtures, tests, and reproduction notes under `learner/week-NN/` at the repository root. Record the versions you actually use.
 - From week 7 onward, use `project/notes/week-NN.md` for week-specific evidence. Build changes in the relevant project module or a separate lab branch. Use a new `--work` directory to experiment with generated data.
 - In each weekly note, record the command you ran, input fixture, expected and observed results, and one trade-off or failure you investigated. The evidence can be a test report, reconciliation query, query plan, or recorded recovery run.
 - Use a clean checkout before each milestone to check that setup, sample inputs, and reproduction instructions agree.
@@ -35,12 +37,12 @@ Use UTC timestamps and one currency for the baseline. Define `gross_sales` as th
 
 | Lesson | Work to complete |
 | --- | --- |
-| [Week 1](../week1/README.md) | Set up the workspace and trace how a retail record moves through a data platform. |
-| [Week 2](../week2/README.md) | Write and test a Python file parser and aggregator. |
-| [Week 3](../week3/README.md) | Build a SQL query pack against seeded PostgreSQL tables. |
-| [Week 4](../week4/README.md) | Design an operational schema and verify indexes, transactions, and recovery. |
-| [Week 5](../week5/README.md) | Extract paged API data and a database snapshot into raw storage. |
-| [Week 6](../week6/README.md) | Produce a repeatable batch ETL job that reconciles records and sales. |
+| [Week 1](01-06-foundations.md#week-1-data-engineering-and-the-development-environment) | Set up the workspace and trace how a retail record moves through a data platform. |
+| [Week 2](01-06-foundations.md#week-2-python-and-data-structures) | Write and test a Python file parser and aggregator. |
+| [Week 3](01-06-foundations.md#week-3-sql-for-data-engineering) | Build a SQL query pack against seeded PostgreSQL tables. |
+| [Week 4](01-06-foundations.md#week-4-relational-databases-and-reliability) | Design an operational schema and verify indexes, transactions, and recovery. |
+| [Week 5](01-06-foundations.md#week-5-data-sources-and-extraction) | Extract paged API data and a database snapshot into raw storage. |
+| [Week 6](01-06-foundations.md#week-6-batch-etl) | Produce a repeatable batch ETL job that reconciles records and sales. |
 
 ## Weeks 7 to 32
 

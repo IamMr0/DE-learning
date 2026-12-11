@@ -6,13 +6,20 @@ import logging
 from datetime import date
 from pathlib import Path
 
-from project import batch, distributed, foundations, ingest, ml, operations, serving, stream, warehouse
+from project import batch, distributed, foundations, ingest, ml, operations, serving, stream, warehouse, workload
 from project.events import profile_events
 from project.io import DATES, FIXTURES, parse_utc
 
 
 def iso_date(value):
     return date.fromisoformat(value).isoformat()
+
+
+def positive_int(value):
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return number
 
 
 def capstone(work):
@@ -55,8 +62,11 @@ def main():
             command.add_argument("--now", type=parse_utc)
 
     replay = commands.add_parser("stream")
+    replay.add_argument("--source", type=Path, default=FIXTURES / "events.jsonl")
     replay.add_argument("--stop-after", type=int)
     replay.add_argument("--fail-offset", type=int)
+    scenario = commands.add_parser("workload", help="run the flash-sale acceptance scenario")
+    scenario.add_argument("--scale", type=positive_int, default=1, help="multiply the generated load (default 1)")
     sync = commands.add_parser("activate")
     sync.add_argument("--fail", action="store_true")
     suppress = commands.add_parser("suppress")
@@ -92,7 +102,7 @@ def main():
              {"offset": 11, "op": "upsert", "id": "P2", "value": {"inventory": 4}},
              {"offset": 12, "op": "delete", "id": "P1"}],
         ),
-        "stream": lambda: stream.replay_file(work, stop_after=args.stop_after, fail_offset=args.fail_offset),
+        "stream": lambda: stream.replay_file(work, args.source, stop_after=args.stop_after, fail_offset=args.fail_offset),
         "health": lambda: operations.health(work, args.date, args.now or operations.utc_now()),
         "metrics": lambda: operations.prometheus_text(
             operations.health(work, args.date, args.now or operations.utc_now())
@@ -107,6 +117,7 @@ def main():
         "score": lambda: ml.score(work, args.model_id, {"purchases_7d": args.purchases}),
         "drift": lambda: ml.detect_drift(work, args.model_id, args.counts),
         "demo": lambda: capstone(work),
+        "workload": lambda: workload.run(work, args.scale),
     }
     result = actions[args.command]()
     if args.command == "metrics":

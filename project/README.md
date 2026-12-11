@@ -16,6 +16,8 @@ On Windows, use `py -3.12` in place of `python` if Python is available through t
 
 The demo writes checksummed raw data, a SQLite database, and `.lab/retail/sales.html`. Expect USD 30.00 and USD 32.50 on the two fixture dates. The click stream records five accepted events, one duplicate, one late event, and one invalid row. The report uses only synthetic data. The working directory is ignored by Git.
 
+Run `python -m project --work .lab/workload workload` for the generated flash-sale scenario. It checks a late batch correction, stream recovery during the burst, the event-time cutoff, and full replay. The run writes its counts and timings to `acceptance.json`. [Flash-sale workload steps](../docs/capstone.md#run-the-flash-sale-workload)
+
 ## Worked lessons
 
 | Weeks | What you will run |

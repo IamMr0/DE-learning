@@ -17,6 +17,25 @@ jobs:
       - run: python -m compileall -q project
       - run: python -m unittest discover -s project/tests -v
       - run: python -m project --work .lab/ci demo
+      - run: python -m project --work .lab/ci/workload workload
+
+  weekly-projects:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: python -m project.weeks --all
+      - run: npm ci && npm test && npm run build && npm run test:production
+        working-directory: studio
+        env:
+          STUDIO_TEST_CATALOG_DIR: ${{ github.workspace }}/.lab/studio
 
   postgres:
     runs-on: ubuntu-latest

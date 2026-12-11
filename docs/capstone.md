@@ -35,6 +35,44 @@ Build a local platform that answers two questions. How much did the shop sell ea
 
 **Done when.** Someone following your runbook can identify the affected data, recover both paths, and verify the resulting state.
 
+### Run the flash-sale workload
+
+From the repository root, run the scenario with Python 3.12 and SQLite from the standard library. The existing Compose batch profile also runs the same entry point.
+
+```text
+python -m project --work .lab/workload workload
+python -m project --work .lab/workload workload --scale 2
+docker compose --profile batch run --build --rm --no-deps demo workload
+```
+
+Each invocation creates a fresh `flash-sale-*` run directory under the work root, or under `/work` in the Compose demo volume. It keeps both generated order snapshots, the raw manifests, `clicks.jsonl`, `retail.db`, and `acceptance.json`. The CLI prints the report and exits nonzero if a result differs from the workload's independently calculated totals. The Python CI job runs the default workload alongside the fixture demo and unit tests.
+
+| Check | Expected at default scale |
+| --- | --- |
+| Batch correction and rollback | The first publish has 1,000 completed orders and 2,500,000 cents. After extracting the corrected partition, the injected failure preserves those sales and logs one failed run. |
+| Batch retry | 1,102 raw lines produce 1,100 accepted, one duplicate, and one rejected. Reconciled sales rise to 1,100 orders and 2,575,000 cents. |
+| Burst and interruption | The stream reads 1,000 steady views and then 4,000 views for one hot product. The fault at zero-based offset 3,000 leaves 3,000 accepted offsets committed. The retry replays those 3,000 offsets before processing the remaining 2,005. |
+| Event-time cutoff and window totals | After the burst at 10:11 UTC, a view at 10:06 is accepted and one at 10:05:59 is late. The stream records 5,002 accepted, one duplicate, one late, and one invalid. P2 has 1,001 views in the finalized 10:00 window. P1 has 4,001 views in the open 10:10 window. |
+| Full replay | All 5,005 offsets report as replayed. Decisions and windows agree with the recovered state. |
+
+For a native run, substitute the printed directory for `RUN_DIR` to inspect the committed state through the ordinary CLI. The stream command below reads the existing summary without processing more offsets.
+
+```text
+python -m project --work RUN_DIR sales
+python -m project --work RUN_DIR reconcile 2025-01-04
+python -m project --work RUN_DIR health 2025-01-04
+python -m project --work RUN_DIR stream --source RUN_DIR/clicks.jsonl --stop-after 0
+```
+
+`--scale` multiplies ordinary orders, late orders, and both view groups. The five deliberately crafted stream records and two batch anomalies stay fixed. The burst concentrates views at one event time and the replay runs as fast as the local sink permits. Record the report's elapsed times, input size, and resume offsets per second along with the runtime and disk environment. Resume throughput includes both previously committed offsets and new work. This scenario models ordered file delivery into a single local SQLite sink, with a transaction per event and in-memory file reads. It exercises local recovery and reconciliation. Kafka broker recovery, parallel consumers, and production throughput require separate measurements.
+
+Both runs below passed on a Windows 11 laptop with an Intel Core i7-1185G7. Use the timings as observations for those environments.
+
+| Runtime and storage | Scale | Click input | Total seconds | Resume seconds | Full replay seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Windows, Python 3.15.3, SQLite 3.53.4, local disk | 1 | 5,005 rows, 808,599 bytes | 85.3 | 33.4 | 1.5 |
+| Docker Desktop Linux, Python 3.12.16, SQLite 3.46.1, Compose named volume | 2 | 10,005 rows, 1,618,599 bytes | 155.1 | 50.5 | 1.5 |
+
 ## Week 32 Reproduce and present the project
 
 1. Clone into a clean directory. Follow only the written instructions to seed data, start the required services, run batch, replay the stream, run tests, show the dashboard, and shut down. Document separate run profiles if the services have to run sequentially.
@@ -48,6 +86,7 @@ Build a local platform that answers two questions. How much did the shop sell ea
 - [ ] Setup commands and prerequisites work from a clean checkout using only local resources for the required demo.
 - [ ] Two batch dates match independent calculations. A rerun and a failed load preserve valid state until a successful publish.
 - [ ] Streaming duplicate, late-event, and restart scenarios produce the documented counts and window results.
+- [ ] The generated flash-sale workload passes batch rollback, stream interruption, and replay acceptance. The report records scale and elapsed time.
 - [ ] Unit, integration, smoke, and end-to-end tests are documented. CI reports which of those checks it runs.
 - [ ] A read-only user can query published metrics. Restricted raw data is inaccessible to that role.
 - [ ] A freshness incident has diagnostic output, a runbook, and recovery evidence.
