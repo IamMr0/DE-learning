@@ -1,4 +1,6 @@
-# Week 5 · Source contracts, HTTP, and snapshots
+# Study week 3 · Supporting lab 5 · Source contracts, HTTP, and snapshots
+
+Use the worked example for the [Week 3 production exercise](../production-exercises.md#week-3). The independent build below is additional practice.
 
 [Course lesson](../course/01-foundations.md#week-5-source-contracts-http-and-snapshots) · [Studio setup and release guide](README.md)
 

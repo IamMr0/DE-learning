@@ -1,4 +1,6 @@
-# Week 15 · Distributed joins and Spark plans
+# Study week 6 · Lab 15 · Distributed joins and Spark plans
+
+Complete the [Week 6 production exercise](../production-exercises.md#week-6) and its [roadmap assignments](../roadmap-by-week.md) alongside this project pair.
 
 [Course lesson](../course/13-processing.md#week-15-spark-execution-plans)
 

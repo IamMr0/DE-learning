@@ -1,4 +1,6 @@
-# Week 12 · Cloud workload mapping
+# Study week 5 · Supporting lab 12 · Cloud workload mapping
+
+Use the worked example for the [Week 5 production exercise](../production-exercises.md#week-5). The independent build below is additional practice.
 
 [Course lesson](../course/07-storage.md#week-12-cloud-architecture-and-cost)
 

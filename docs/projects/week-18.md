@@ -1,4 +1,6 @@
-# Week 18 · Container and Kubernetes jobs
+# Study week 6 · Supporting lab 18 · Container and Kubernetes jobs
+
+Use the worked example for the [Week 6 production exercise](../production-exercises.md#week-6). The independent build below is additional practice.
 
 [Course lesson](../course/13-processing.md#week-18-containers-and-cluster-orchestration)
 

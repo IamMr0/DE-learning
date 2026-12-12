@@ -1,4 +1,6 @@
-# Week 29 Batch backfill and correction
+# Study week 10 · Supporting lab 29 · Batch backfill and correction
+
+Use the worked example for the [Week 10 production exercise](../production-exercises.md#week-10). The independent build below is additional practice.
 
 [Weekly project guide](README.md) · [Course lesson](../course/29-capstone.md#week-29-backfill-and-publish-the-batch-path) · [Worked pipeline](../../project/weeks/w29.py)
 

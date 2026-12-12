@@ -1,4 +1,6 @@
-# Week 4 · Transactions, indexes, and database design
+# Study week 2 · Supporting lab 4 · Transactions, indexes, and database design
+
+Use the worked example for the [Week 2 production exercise](../production-exercises.md#week-2). The independent build below is additional practice.
 
 [Course lesson](../course/01-foundations.md#week-4-transactions-indexes-and-database-design) · [Studio setup and release guide](README.md)
 

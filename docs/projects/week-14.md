@@ -1,4 +1,6 @@
-# Week 14 · MapReduce and skew
+# Study week 6 · Supporting lab 14 · MapReduce and skew
+
+Use the worked example for the [Week 6 production exercise](../production-exercises.md#week-6). The independent build below is additional practice.
 
 [Course lesson](../course/13-processing.md#week-14-clusters-hadoop-and-mapreduce)
 

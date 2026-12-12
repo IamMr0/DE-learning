@@ -1,4 +1,6 @@
-# Week 20 · Infrastructure as code and drift
+# Study week 5 · Supporting lab 20 · Infrastructure as code and drift
+
+Use the worked example for the [Week 5 production exercise](../production-exercises.md#week-5). The independent build below is additional practice.
 
 [Course lesson](../course/19-operations.md#week-20-infrastructure-as-code)
 

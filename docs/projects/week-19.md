@@ -1,4 +1,6 @@
-# Week 19 · Testing, release gates and experiment quality
+# Study week 10 · Supporting lab 19 · Testing, release gates and experiment quality
+
+Use the worked example for the [Week 10 production exercise](../production-exercises.md#week-10). The independent build below is additional practice.
 
 [Course lesson](../course/19-operations.md#week-19-testing-cicd-and-experiments)
 

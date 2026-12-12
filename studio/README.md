@@ -1,6 +1,6 @@
 # Data Engineering Studio
 
-Studio is the read-only Next.js app for the 32-week course. Each Python lab publishes a small JSON outcome. Studio presents its summary and evidence table at `/weeks/N` and serves the same outcome as JSON at `/api/weeks/N`.
+Studio is the read-only Next.js app for the [ten-week course](../docs/learning-plan.md) and its full library of 32 labs. The index lists the ten project pairs, their production exercises and the supporting labs used in each study week. The number in a route or filename is the lab ID. Each Python lab publishes a small JSON outcome. Studio presents its summary and evidence table at `/weeks/N` and serves the same outcome as JSON at `/api/weeks/N`.
 
 ## Run locally
 
@@ -67,7 +67,7 @@ For a consistent backup, wait for publishers to finish and copy the published `w
 
 ## Verification
 
-To reproduce the catalog check used in CI, start in the repository root and publish all 32 weeks. With Studio dependencies installed, run these PowerShell commands. The test starts a loopback production server and checks every API response, page heading, column, and data row against the corresponding Python publication.
+To reproduce the catalog check used in CI, start in the repository root and publish all 32 labs. With Studio dependencies installed, run these PowerShell commands. The test starts a loopback production server and checks every API response, page heading, column, and data row against the corresponding Python publication.
 
 ```powershell
 python -m project.weeks --all

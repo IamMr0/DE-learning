@@ -1,4 +1,6 @@
-# Week 22 Least-privilege reporting
+# Study week 8 · Supporting lab 22 · Least-privilege reporting
+
+Use the worked example for the [Week 8 production exercise](../production-exercises.md#week-8). The independent build below is additional practice.
 
 [Weekly project guide](README.md) · [Course lesson](../course/19-operations.md#week-22-identity-encryption-and-data-protection) · [Worked pipeline](../../project/weeks/w22.py)
 

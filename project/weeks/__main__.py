@@ -53,7 +53,8 @@ def publish(week, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     selection = parser.add_mutually_exclusive_group(required=True)
-    selection.add_argument("--week", type=int, choices=range(1, 33), metavar="1-32")
+    selection.add_argument("--lab", "--week", dest="week", type=int, choices=range(1, 33),
+                           metavar="1-32", help="publish a catalog lab by ID from the study plan")
     selection.add_argument("--all", action="store_true", help="publish all 32 worked projects")
     parser.add_argument("--output", type=Path, default=Path(".lab/studio"))
     args = parser.parse_args()

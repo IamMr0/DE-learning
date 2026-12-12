@@ -1,4 +1,6 @@
-# Week 17 · Event-time processing and CDC
+# Study week 7 · Supporting lab 17 · Event-time processing and CDC
+
+Use the worked example for the [Week 7 production exercise](../production-exercises.md#week-7). The independent build below is additional practice.
 
 [Course lesson](../course/13-processing.md#week-17-event-time-windows-and-cdc)
 

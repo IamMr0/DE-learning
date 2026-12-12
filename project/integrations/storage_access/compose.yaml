@@ -1,0 +1,52 @@
+name: de-learning-storage-access
+
+x-storage-image: &storage-image rustfs/rustfs:1.0.7
+x-admin: &admin
+  RUSTFS_ACCESS_KEY: storage-lab-admin
+  RUSTFS_SECRET_KEY: local-storage-admin-only
+x-reader: &reader
+  STORAGE_READER_KEY: storage-lab-reader
+  STORAGE_READER_SECRET: local-storage-reader-only
+
+services:
+  storage:
+    image: *storage-image
+    environment:
+      <<: *admin
+      RUSTFS_CONSOLE_ENABLE: "false"
+    ports:
+      - "127.0.0.1:19000:9000"
+    volumes:
+      - storage-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--max-time", "2", "http://127.0.0.1:9000/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  seed:
+    image: *storage-image
+    profiles: [drill]
+    environment:
+      <<: [*admin, *reader]
+    volumes:
+      - ./drill.sh:/lab/drill.sh:ro
+      - ./reader-policy.json:/lab/reader-policy.json:ro
+    entrypoint: ["sh", "/lab/drill.sh", "seed"]
+    depends_on:
+      storage:
+        condition: service_healthy
+
+  verify:
+    image: *storage-image
+    profiles: [drill]
+    environment: *reader
+    volumes:
+      - ./drill.sh:/lab/drill.sh:ro
+    entrypoint: ["sh", "/lab/drill.sh", "verify"]
+    depends_on:
+      storage:
+        condition: service_healthy
+
+volumes:
+  storage-data:

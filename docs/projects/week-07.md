@@ -1,4 +1,6 @@
-# Week 7 · Dimensional modeling and slowly changing dimensions
+# Study week 4 · Supporting lab 7 · Dimensional modeling and slowly changing dimensions
+
+Use the worked example for the [Week 4 production exercise](../production-exercises.md#week-4). The independent build below is additional practice.
 
 [Course lesson](../course/07-storage.md#week-7-dimensional-modeling-and-slowly-changing-dimensions) · [Studio setup and release guide](README.md)
 

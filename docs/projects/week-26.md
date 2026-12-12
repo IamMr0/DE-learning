@@ -1,4 +1,6 @@
-# Week 26 Reverse ETL retries and reconciliation
+# Study week 9 · Supporting lab 26 · Reverse ETL retries and reconciliation
+
+Use the worked example for the [Week 9 production exercise](../production-exercises.md#week-9). The independent build below is additional practice.
 
 [Weekly project guide](README.md) · [Course lesson](../course/25-serving.md#week-26-reverse-etl-and-destination-reconciliation) · [Worked pipeline](../../project/weeks/w26.py)
 

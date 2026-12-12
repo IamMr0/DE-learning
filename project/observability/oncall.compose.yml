@@ -1,0 +1,34 @@
+services:
+  metrics:
+    build: ../..
+    entrypoint: ["python", "-m", "project.integrations.metrics_server"]
+    command: ["--work", "/incident", "--date", "2025-01-02", "--bind", "0.0.0.0"]
+    volumes:
+      - ${DRILL_WORK:?Use the on-call drill runner}:/incident:ro
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports:
+      - "127.0.0.1::9090"
+    depends_on:
+      - metrics
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: retail
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: local-drill-only
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - ../sql:/lessons:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "retail", "-d", "retail"]
+      interval: 2s
+      timeout: 3s
+      retries: 20

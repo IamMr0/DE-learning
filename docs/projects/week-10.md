@@ -1,4 +1,6 @@
-# Week 10 · Warehouse and lakehouse design
+# Study week 4 · Supporting lab 10 · Warehouse and lakehouse design
+
+Use the worked example for the [Week 4 production exercise](../production-exercises.md#week-4). The independent build below is additional practice.
 
 [Course lesson](../course/07-storage.md#week-10-warehouses-lakes-table-formats-and-ownership) · [Studio setup and release guide](README.md)
 

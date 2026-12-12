@@ -1,6 +1,6 @@
 # Data Engineering Course and Runnable Labs
 
-Build a small retail data platform across 32 weeks. Read the worked lesson, run its example, then complete the practice change and compare it with the expected behavior. The same synthetic customers, orders, products, and click events recur throughout the course.
+Build a small retail data platform on the [ten-week schedule](../docs/learning-plan.md) using a library of 32 labs. Read the worked lesson, run its example, then complete the practice change and compare it with the expected behavior. The same synthetic customers, orders, products, and click events recur throughout the course.
 
 ## Run the core project
 
@@ -20,7 +20,7 @@ Run `python -m project --work .lab/workload workload` for the generated flash-sa
 
 ## Worked lessons
 
-| Weeks | What you will run |
+| Lab IDs | What you will run |
 | --- | --- |
 | [1–6 Foundations](../docs/course/01-foundations.md) | Shell and HTTP, Python and pandas, database queries, incremental collection, transactional ETL |
 | [7–12 Storage and models](../docs/course/07-storage.md) | Type 2 dimensions, dbt, Parquet and Delta, cache consistency, cloud cost and design |
@@ -29,7 +29,7 @@ Run `python -m project --work .lab/workload workload` for the generated flash-sa
 | [25–28 Serving and ML](../docs/course/25-serving.md) | Sales report and Streamlit, retry-safe activation, temporal features, model tracking, scoring and drift |
 | [29–32 Capstone](../docs/course/29-capstone.md) | Backfill, independent reconciliation, replay and recovery, evidence and reproduction |
 
-Use the [tool and design comparisons](../docs/course/tools.md) for alternative languages, engines, and platforms. Use the [roadmap coverage index](../docs/roadmap-coverage.md) to find a topic by name and the [32-week plan](../docs/learning-plan.md) to track milestones. Service integrations have separate setup commands in their lessons so you can run them when you reach that topic.
+Use the [tool and design comparisons](../docs/course/tools.md) for alternative languages, engines, and platforms. Use the [roadmap coverage index](../docs/roadmap-coverage.md) to find a topic by name and the [ten-week plan](../docs/learning-plan.md) to track milestones. Service integrations have separate setup commands in their lessons so you can run them when you reach that topic.
 
 ## Reading the code
 

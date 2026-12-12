@@ -1,4 +1,6 @@
-# Week 9 · Files, object storage, and query plans
+# Study week 6 · Supporting lab 9 · Files, object storage, and query plans
+
+Use the worked example for the [Week 6 production exercise](../production-exercises.md#week-6). The independent build below is additional practice.
 
 [Course lesson](../course/07-storage.md#week-9-files-object-storage-and-query-plans) · [Studio setup and release guide](README.md)
 

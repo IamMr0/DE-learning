@@ -1,4 +1,6 @@
-# Week 30 Event-time windows and replay
+# Study week 7 · Supporting lab 30 · Event-time windows and replay
+
+Use the worked example for the [Week 7 production exercise](../production-exercises.md#week-7). The independent build below is additional practice.
 
 [Weekly project guide](README.md) · [Course lesson](../course/29-capstone.md#week-30-replay-the-stream-and-serve-a-result) · [Worked pipeline](../../project/weeks/w30.py)
 

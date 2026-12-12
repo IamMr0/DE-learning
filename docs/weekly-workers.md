@@ -1,39 +1,41 @@
 # Weekly learning workers
 
-Use one Orca worker for the current study week. The worker coaches and reviews while you build, run, and explain the lab. Start with the [32-week learning plan](learning-plan.md) and the [runnable retail project](../project/README.md). Allow 8–10 study hours per week.
+Use one `gpt-6.2-sol` Orca coach for each of the [ten study weeks](learning-plan.md). The learner builds and operates the independent project. The coach reviews the independent build, the [assigned roadmap topics](roadmap-by-week.md), and the [required production exercise](production-exercises.md) each week.
 
-Use Codex with `gpt-6.2-sol` throughout. Choose `medium` for a bounded lab with a clear fixture and reference result. Choose `high` when correctness depends on commit boundaries, failure recovery, distributed state, cross-system design, or a production-style handoff.
-
-## How the workload grows
-
-- **Weeks 1–6.** Start with a three-row shell fixture and seeded click data. Add relational keys, bad records, paged extracts, compound cursors, and a two-date transactional load. Carry the raw manifests and independent daily sales query into the mart.
-- **Weeks 7–12.** Keep the same order-line grain as you add customer history, a late correction, incremental models, and partitioned Parquet. Use equivalent inputs for format comparisons and pass the architecture and cost assumptions to the capstone.
-- **Weeks 13–18.** Schedule and backfill the same dates. Scale seeded inputs to expose skew and shuffle, then add durable offsets, event-time cutoffs and controlled restarts. Carry the same verified batch outputs into Compose and Kubernetes.
-- **Weeks 19–24.** Treat the batch and stream as operated systems. Keep test results, before-and-after incident evidence, read-only queries, lineage and replay-safe suppression records for the capstone recovery drill.
-- **Weeks 25–28.** Serve the mart in a dashboard, then practice retry-safe delivery and versioned point-in-time ML workflows. The dashboard feeds the core capstone. Activation and ML can be demonstrated as extensions.
-- **Weeks 29–32.** Combine the verified paths into one local platform. Use the Python/SQLite walkthrough as a portable baseline and record service-backed results under their own profiles. The [capstone checklist](capstone.md#completion-checklist) defines the final evidence.
+| Study week | Worker | Effort | Brief | Project evidence | Required operations evidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Setup and ingestion coach | medium | [Lab 1 · Library drop-box handoff](projects/week-01.md) | Count 2 North returns and 1 South return. A bad header leaves the last good snapshot available. | [Source outage and replay](production-exercises.md#week-1) |
+| 2 | SQL reviewer | medium | [Lab 3 · Ferry route occupancy](projects/week-03.md) | Reconcile 2 boarded bookings and 7 passengers. Include the scheduled route with zero bookings. | [Transaction failure and restore](production-exercises.md#week-2) |
+| 3 | Batch reliability reviewer | high | [Lab 6 · Water utility meter imports](projects/week-06.md) | Replay a failed correction. Day 2 changes from 100 to 80 liters while day 1 stays at 100. | [Interrupted incremental extraction](production-exercises.md#week-3) |
+| 4 | Analytics engineer | high | [Lab 8 · Support response-time mart](projects/week-08.md) | Reprocess a late correction. The day-two average changes from 30 to 25 minutes and agrees with a full refresh. | [Historical correction and reconciliation](production-exercises.md#week-4) |
+| 5 | Workflow reviewer | high | [Lab 13 · Workshop attendance backfill](projects/week-13.md) | Recover a missing daily file, backfill only its interval, and verify the two daily counts are 2 and 1. | [Cloud access and workflow recovery](production-exercises.md#week-5) |
+| 6 | Spark performance coach | high | [Lab 15 · Bike-share station usage](projects/week-15.md) | Compare two PySpark join plans on 100,000 trips. Reconcile 90,000 central and 10,000 outer trips with SQL. | [Skew and cluster job recovery](production-exercises.md#week-6) |
+| 7 | Streaming reviewer | high | [Lab 16 · Repair dispatch event log](projects/week-16.md) | Restart after the sink commit. Account for all 8 messages as 6 accepted IDs, 1 duplicate and 1 malformed record. | [Kafka consumer failover](production-exercises.md#week-7) |
+| 8 | Data quality reviewer | high | [Lab 23 · Recycling scale-ticket contract monitor](projects/week-23.md) | Publish 200 kg. Quarantine a bad weight, preserve the last valid total and trace it to the accepted batch. | [Freshness alert and safe restore](production-exercises.md#week-8) |
+| 9 | Analytics product reviewer | medium | [Lab 25 · Bike-share fee dashboard](projects/week-25.md) | Reconcile 650 cents and 2 rides. Compare a filtered API response with the dashboard and verify its empty state. | [Downstream delivery and model rollback](production-exercises.md#week-9) |
+| 10 | Release and recovery reviewer | high | [Lab 32 · Neighborhood snow-clearance tracker](projects/week-32.md) | Reproduce 1,000 cleared meters across 2 segments from a clean checkout. Corrupt a staged release, recover, and verify the same total. | [Release rollback under load](production-exercises.md#week-10) |
 
 ## Dispatch template
 
-Confirm the listed prerequisites and fill in the paths and acceptance evidence from that week's entry. Start from the Orca workspace for this repository. Save the prompt as a local spec file and substitute the week's effort.
+Use the [weekly handoff](projects/README.md#weekly-handoff) to review the learner's own fixture, API, UI and recovery evidence.
+
+Save the following prompt as a spec file, substituting the study week, lab ID, brief path and check from the table. From the repository's Orca workspace, dispatch one worker using its listed effort.
 
 ```sh
-orca orchestration worker-start --environment local --worktree current --agent codex --model gpt-6.2-sol --effort <medium-or-high> --task-title "Week NN <topic>" --spec-file "<path-to-spec>"
+orca orchestration worker-start --environment local --worktree current --agent codex --model gpt-6.2-sol --effort <medium-or-high> --task-title "Study week NN" --spec-file "<path-to-spec>"
 ```
 
 ```text
-Coach and review Week NN in this retail data engineering repository.
-Read docs/projects/week-NN.md (NN is zero-padded), <worked lesson>, <week assignment> and <relevant project files>.
-Role and scope: <week entry>. Begin from <prior artifact paths and verified evidence>.
-Allowed writes: <paths, or review only>. Keep generated data under a dedicated ignored .lab directory.
-Learner deliverable: <artifact paths>. I will implement or run the exercise and record observations.
-Give me a bounded next exercise, a failure case to try, and the expected result.
-Coach me through the worked project, then review the separate learner-built product against its fixture, failure drill, API, UI, and release checks. Leave the independent implementation to me. Flag any check you could not verify.
-Acceptance: <expected counts, pass/fail behavior, or comparison from the week entry>.
-Report checked commands and outcomes, remaining gaps, and which artifacts the next week should reuse.
+Coach study week NN, lab ID LL. Read the linked project brief and docs/learning-plan.md.
+Help me run the worked pipeline and trace one input to the API and UI.
+I will build the independent project under learner/week-NN/ and run its failure drill.
+Review the fixture, persisted output, API and rendered result against the week's acceptance check.
+Use the matching rows in docs/roadmap-by-week.md and docs/production-exercises.md. Review the fault, recovery and independent reconciliation before sign-off. Record comparisons separately from actual service runs. Use the 18–24 hour weekly budget.
 ```
 
-Keep Week 1–6 notes with your implementation under `learner/week-NN/`. From Week 7 onward, record evidence in `project/notes/week-NN.md` and link the implementation or design from that note. In every note, keep the command and runtime, fixture or logical date, expected and observed results, and one failure or trade-off. Advance when the learner can reproduce the checks and explain the result. Keep any pending service check visible in the evidence when using the portable walkthrough.
+## Reference assignments for the 32-lab library
+
+In the entries below, “Week” and prerequisite numbers refer to the original lab IDs. Use these detailed assignments to support the project and drill assigned to the current study week. The table above defines the accelerated schedule.
 
 ## Week 1 Development environment
 

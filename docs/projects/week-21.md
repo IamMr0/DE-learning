@@ -1,4 +1,6 @@
-# Week 21 · Monitoring and incident response
+# Study week 8 · Supporting lab 21 · Monitoring and incident response
+
+Use the worked example for the [Week 8 production exercise](../production-exercises.md#week-8). The independent build below is additional practice.
 
 [Course lesson](../course/19-operations.md#week-21-observability-freshness-and-incident-response)
 

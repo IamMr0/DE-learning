@@ -1,4 +1,6 @@
-# Week 27 Temporal features and leakage audits
+# Study week 9 · Supporting lab 27 · Temporal features and leakage audits
+
+Use the worked example for the [Week 9 production exercise](../production-exercises.md#week-9). The independent build below is additional practice.
 
 [Weekly project guide](README.md) · [Course lesson](../course/25-serving.md#week-27-features-labels-and-point-in-time-data) · [Worked pipeline](../../project/weeks/w27.py)
 

@@ -1,4 +1,6 @@
-# Week 25 Sales metrics by day and category
+# Study week 9 · Lab 25 · Sales metrics by day and category
+
+Complete the [Week 9 production exercise](../production-exercises.md#week-9) and its [roadmap assignments](../roadmap-by-week.md) alongside this project pair.
 
 [Weekly project guide](README.md) · [Course lesson](../course/25-serving.md#week-25-analytics-and-business-intelligence) · [Worked pipeline](../../project/weeks/w25.py)
 

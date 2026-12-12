@@ -1,4 +1,6 @@
-# Week 31 Incident rollback and access verification
+# Study week 10 · Supporting lab 31 · Incident rollback and access verification
+
+Use the worked example for the [Week 10 production exercise](../production-exercises.md#week-10). The independent build below is additional practice.
 
 [Weekly project guide](README.md) · [Course lesson](../course/29-capstone.md#week-31-recover-failed-runs-and-verify-access) · [Worked pipeline](../../project/weeks/w31.py)
 

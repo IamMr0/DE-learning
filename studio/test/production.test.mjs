@@ -66,8 +66,13 @@ test('the production server handles publication, replacement and invalid outcome
     const home = await request('/');
     assert.equal(home.status, 200);
     const index = await home.text();
-    assert.match(index, /Weekly lab outcomes/);
-    assert.match(index, /href="\/weeks\/32"/);
+    assert.match(index, /Ten-week data engineering course/);
+    const schedule = index.match(/<ol\b[^>]*>([\s\S]*?)<\/ol>/)[1];
+    const destinations = Array.from(schedule.matchAll(/<h2><a href="\/weeks\/(\d+)"/g), ([, id]) => Number(id));
+    assert.deepEqual(destinations, [1, 3, 6, 8, 13, 15, 16, 23, 25, 32]);
+    const allLabs = Array.from(schedule.matchAll(/href="\/weeks\/(\d+)"/g), ([, id]) => Number(id));
+    assert.deepEqual(allLabs.sort((a, b) => a - b),
+      Array.from({ length: LAST_WEEK }, (_, i) => i + 1));
 
     const unpublished = await request('/weeks/1');
     assert.equal(unpublished.status, 200);

@@ -1,4 +1,6 @@
-# Week 11 · NoSQL access patterns
+# Study week 4 · Supporting lab 11 · NoSQL access patterns
+
+Use the worked example for the [Week 4 production exercise](../production-exercises.md#week-4). The independent build below is additional practice.
 
 [Course lesson](../course/07-storage.md#week-11-nosql-and-access-patterns)
 

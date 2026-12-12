@@ -1,4 +1,6 @@
-# Week 3 · SQL query construction
+# Study week 2 · Lab 3 · SQL query construction
+
+Complete the [Week 2 production exercise](../production-exercises.md#week-2) and its [roadmap assignments](../roadmap-by-week.md) alongside this project pair.
 
 [Course lesson](../course/01-foundations.md#week-3-sql-query-construction) · [Studio setup and release guide](README.md)
 

@@ -1,4 +1,6 @@
-# Week 1 · Development environment and source handoff
+# Study week 1 · Lab 1 · Development environment and source handoff
+
+Complete the [Week 1 production exercise](../production-exercises.md#week-1) and its [roadmap assignments](../roadmap-by-week.md) alongside this project pair.
 
 [Course lesson](../course/01-foundations.md#week-1-the-role-and-development-tools) · [Studio setup and release guide](README.md)
 

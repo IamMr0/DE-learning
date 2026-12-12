@@ -1,4 +1,6 @@
-# Week 32 Clean release reproduction
+# Study week 10 · Lab 32 · Clean release reproduction
+
+Complete the [Week 10 production exercise](../production-exercises.md#week-10) and its [roadmap assignments](../roadmap-by-week.md) alongside this project pair.
 
 [Weekly project guide](README.md) · [Course lesson](../course/29-capstone.md#week-32-reproduce-and-present-the-project) · [Worked pipeline](../../project/weeks/w32.py)
 
@@ -26,5 +28,7 @@ A municipal supervisor needs reliable street-segment completion by district afte
 - Build a screen with district totals, latest published cutoff, and build evidence. Tag the release and document a clean, pinned deployment with fixture generation, job schedule, and a signed-off validation procedure.
 - Use segments of 400, 600, and 300 meters, with the first two cleared and the third pending. Verify 1,000 cleared meters and two unique completed segments even after a repeat pass. Compare two clean releases and a rerun. Corrupt a staged bundle and show how to regenerate good evidence while the last valid release remains served.
 - Keep a five-minute walkthrough tracing one source pass to the UI. Include the contract, stable artifact digests, runtime versions, a performance observation from a stated workload, and a tested recovery runbook.
+
+Before the existing recovery drill, set a **recovery time objective (RTO)** for restoring a correct, current publication and a **recovery point objective (RPO)** for the maximum input history you can lose. Record the fault time, last durable source checkpoint, recovery time and last reconciled source checkpoint. Compare elapsed time and any unrecoverable input interval with your targets. A stale screen that stays reachable marks continued availability; recovery finishes when the API and screen serve the expected cutoff and totals. If a target is missed, identify the slow or lossy step and retest one change.
 
 Budget 1–2 hours to run and trace the worked example, 5–6 hours for the independent fixture, pipeline, persistence, API, and UI, and 2 hours for release and recovery. Reuse the Studio runner and table components where they fit. Keep your fixture and published output separate from the retail example.

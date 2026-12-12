@@ -1,4 +1,6 @@
-# Week 24 Suppression during restore
+# Study week 8 · Supporting lab 24 · Suppression during restore
+
+Use the worked example for the [Week 8 production exercise](../production-exercises.md#week-8). The independent build below is additional practice.
 
 [Weekly project guide](README.md) · [Course lesson](../course/19-operations.md#week-24-privacy-retention-and-downstream-deletion) · [Worked pipeline](../../project/weeks/w24.py)
 

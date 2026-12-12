@@ -1,4 +1,6 @@
-# Week 6 · Repeatable batch ETL
+# Study week 3 · Lab 6 · Repeatable batch ETL
+
+Complete the [Week 3 production exercise](../production-exercises.md#week-3) and its [roadmap assignments](../roadmap-by-week.md) alongside this project pair.
 
 [Course lesson](../course/01-foundations.md#week-6-repeatable-batch-etl) · [Studio setup and release guide](README.md)
 

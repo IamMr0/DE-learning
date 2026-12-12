@@ -1,13 +1,13 @@
 # Weekly full-stack data projects
 
-Each week has two products. Run the worked product, trace one input through its pipeline to the API and screen, and reproduce its result. Then build the independent assignment for a different user with a different data contract. Reuse the pipeline runner, interface components, and deployment setup to keep your time focused on the week's engineering problem.
+Follow the [ten-week schedule](../learning-plan.md#the-ten-project-pairs) for the ten primary project pairs. Run the assigned probes in the supporting labs, complete the [weekly production exercise](../production-exercises.md), and record the [roadmap evidence](../roadmap-by-week.md). Each lab in this library has two products. Run the worked product, trace one input through its pipeline to the API and screen, and reproduce its result. Then build the independent assignment for a different user with a different data contract. Reuse the pipeline runner, interface components, and deployment setup to keep your time focused on the week's engineering problem.
 
 ## Run the reference product
 
-From the repository root, publish a week with Python 3.12 or later. The Python job runs in a fresh temporary directory and atomically replaces a single report in the output directory after validation. The web process reads published reports. A failed rebuild leaves the last published report available.
+From the repository root, publish a lab with Python 3.12 or later. The Python job runs in a fresh temporary directory and atomically replaces a single report in the output directory after validation. The web process reads published reports. A failed rebuild leaves the last published report available.
 
 ```powershell
-python -m project.weeks --week 1 --output .lab/studio
+python -m project.weeks --lab 1 --output .lab/studio
 $env:STUDIO_DATA_DIR = (Resolve-Path .lab/studio).Path
 cd studio
 npm ci
@@ -27,9 +27,20 @@ Open `http://localhost:3000/weeks/1` and compare it with `http://localhost:3000/
 
 Budget one session for the worked slice, several for the independent build, and one for a clean release and failure drill. The [weekly worker guide](../weekly-workers.md) gives the Orca coach's scope and prerequisites.
 
+## Weekly handoff
+
+For a weekly handoff, put the following in `learner/week-NN/evidence.md` alongside your independent implementation. Another learner should be able to use the same fixture and repeat the check from a clean checkout.
+
+| Evidence | What to record |
+| --- | --- |
+| Reproduce | Study week, project name, revision, runtime versions, fixture path, startup command and verification command. |
+| Reconcile | Independently calculated expected value, observed API and screen values, and the query or test that compares them. In Week 1 the library fixture yields North 2, South 1, total 3. |
+| Recover | Injected failure, last good result, operator action, observed result after retry, and a second run proving replay preserves the total. |
+| Explain | Assessed roadmap IDs, links to the evidence for each, and one trade-off or service behavior you could only simulate. |
+
 ## Choose a project pair
 
-| Week | Worked data product | Independent build |
+| Lab ID | Worked data product | Independent build |
 | --- | --- | --- |
 | 1 | [Trace a retail file over loopback](week-01.md) | Library drop-box handoff |
 | 2 | [Classify and recover retail clicks](week-02.md) | Pump alarm triage |

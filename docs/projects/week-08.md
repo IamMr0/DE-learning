@@ -1,4 +1,6 @@
-# Week 8 · dbt and incremental transformations
+# Study week 4 · Lab 8 · dbt and incremental transformations
+
+Complete the [Week 4 production exercise](../production-exercises.md#week-4) and its [roadmap assignments](../roadmap-by-week.md) alongside this project pair.
 
 [Course lesson](../course/07-storage.md#week-8-dbt-and-incremental-transformations) · [Studio setup and release guide](README.md)
 

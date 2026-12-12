@@ -2,7 +2,7 @@ import './styles.css';
 
 export const metadata = {
   title: { default: 'Data Engineering Studio', template: '%s | Data Engineering Studio' },
-  description: 'Published lab outcomes from the 32-week data engineering course.',
+  description: 'Worked data engineering projects for the ten-week course and additional practice labs.',
 };
 
 export default function Layout({ children }) {

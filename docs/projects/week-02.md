@@ -1,4 +1,6 @@
-# Week 2 · Python and tabular data
+# Study week 1 · Supporting lab 2 · Python and tabular data
+
+Use the worked example for the [Week 1 production exercise](../production-exercises.md#week-1). The independent build below is additional practice.
 
 [Course lesson](../course/01-foundations.md#week-2-python-collections-and-tabular-data) · [Studio setup and release guide](README.md)
 

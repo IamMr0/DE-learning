@@ -1,4 +1,6 @@
-# Week 28 Tracked model and deployment verification
+# Study week 9 · Supporting lab 28 · Tracked model and deployment verification
+
+Use the worked example for the [Week 9 production exercise](../production-exercises.md#week-9). The independent build below is additional practice.
 
 [Weekly project guide](README.md) · [Course lesson](../course/25-serving.md#week-28-model-tracking-scoring-and-drift) · [Worked pipeline](../../project/weeks/w28.py)
 
